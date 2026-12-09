@@ -71,3 +71,39 @@
     tags.forEach(t => io2.observe(t));
   } else tags.forEach(t => t.classList.add('pc-on'));
 }
+
+/* Film thumbnails: only Vimeo's full-size frames are ever shown.
+   Each tile stays a plain colour until its sharp image has fully loaded,
+   then fades in. */
+{
+  const st = document.createElement('style');
+  st.textContent = 'img[data-vid]{opacity:0;transition:opacity .6s ease}img[data-vid].ready{opacity:1}img[data-vid]:not([src]){visibility:hidden}';
+  document.head.appendChild(st);
+  const imgs = document.querySelectorAll('img[data-vid]');
+  const steps = [960, 1280, 1920, 2400];
+  const show = (img, src) => {
+    const pre = new Image();
+    pre.onload = () => { img.src = src; img.classList.add('ready'); };
+    pre.onerror = () => fallback(img);
+    pre.src = src;
+  };
+  /* last resort only if Vimeo itself can't be reached */
+  const fallback = img => { if (!img.dataset.fb) { img.dataset.fb = 1; show(img, 'https://vumbnail.com/' + img.dataset.vid + '_large.jpg'); } };
+  const load = img => {
+    const need = (img.clientWidth || 900) * Math.max(window.devicePixelRatio || 1, 1.5);
+    const w = steps.find(s => s >= need) || 2400;
+    fetch('https://vimeo.com/api/oembed.json?width=' + w + '&url=' + encodeURIComponent('https://vimeo.com/' + img.dataset.vid))
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(d => {
+        if (!d.thumbnail_url) throw 0;
+        show(img, d.thumbnail_url.replace(/-d_\d+(x\d+)?/, '-d_' + w));
+      })
+      .catch(() => fallback(img));
+  };
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { io.unobserve(e.target); load(e.target); }
+    }), { rootMargin: '900px 0px' });
+    imgs.forEach(i => io.observe(i));
+  } else imgs.forEach(load);
+}
