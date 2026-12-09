@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Chitram — Film studio &amp; 1,000 Stories</title>
+<meta name="claude:search" content="The front door of Project Chitram, a Bengaluru video production studio. A split screen with a large dark studio panel showing a film, and a smaller light panel for the 1,000 Stories initiative with a dot counter. Each side links into its own section.">
+<meta name="description" content="Project Chitram, Bengaluru: a professional video production studio for brands, governments and institutions, and 1,000 Stories, our mission to tell a thousand human stories on film.">
+<link rel="icon" type="image/svg+xml" href="assets/Project-Chitram-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--night:#111113;--paper:#F4F0E8;--ink:#3D3D41;--red:#D9472B}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--night);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+.top{position:fixed;top:0;left:0;z-index:10;padding:30px 56px;pointer-events:none}
+.top img{height:64px;width:auto}
+.split{display:flex;height:100svh}
+.half{position:relative;flex:1;overflow:hidden;text-decoration:none;display:flex;align-items:flex-end;transition:flex .7s cubic-bezier(.2,.7,.2,1)}
+.studio{flex:1.6}.studio:hover{flex:1.9}.stories:hover{flex:1.15}
+.bg{position:absolute;inset:0;pointer-events:none}
+.bg iframe{position:absolute;top:50%;left:50%;width:177.78vh;height:56.25vw;min-width:100%;min-height:100%;transform:translate(-50%,-50%);border:0}
+.studio{background:#1b1b1e;color:#F2F0EC}
+.studio::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,17,19,.55),rgba(17,17,19,.25) 40%,rgba(17,17,19,.85))}
+.stories{background:var(--paper);color:var(--ink)}
+.stories .bg{background:var(--paper)}
+.dots{position:absolute;inset:0;display:grid;grid-template-columns:repeat(40,1fr);gap:5px;padding:56px 44px 320px;align-content:start;opacity:.75}
+.dots i{display:block;aspect-ratio:1;border-radius:50%;background:rgba(61,61,65,.12)}
+.dots i.on{background:var(--red)}
+.inner{position:relative;z-index:2;padding:0 56px 64px;width:100%;max-width:640px}
+.kicker{font-family:Outfit,sans-serif;font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+.studio .kicker{color:rgba(242,240,236,.7)}
+.stories .kicker{color:#B23A22}
+h2{font-family:Outfit,sans-serif;font-weight:600;letter-spacing:-.03em;line-height:1.02;margin:14px 0 16px}
+.studio h2{font-size:clamp(44px,5.4vw,86px)}
+.stories h2{font-size:clamp(28px,2.5vw,40px)}
+.stories p{font-size:15px;max-width:360px}
+.stories .inner{padding:0 44px 64px}
+p{margin:0 0 28px;font-size:17px;line-height:1.55;max-width:440px}
+.studio p{color:rgba(242,240,236,.82)}
+.stories p{color:#5C5A57}
+.go{display:inline-flex;align-items:center;gap:12px;font-family:Outfit,sans-serif;font-weight:500;font-size:16px;padding:14px 24px;border-radius:999px;transition:gap .3s ease}
+.half:hover .go{gap:18px}
+.studio .go{background:#fff;color:var(--night)}
+.stories .go{background:transparent;color:var(--ink);border:1px solid rgba(61,61,65,.4);padding:12px 20px;font-size:15px}
+.divider{position:absolute;top:0;bottom:0;left:50%;width:1px;background:rgba(255,255,255,.08);z-index:5;pointer-events:none}
+@media (max-width:820px){
+  body{overflow:auto}
+  .split{flex-direction:column;height:auto}
+  .half{min-height:56svh;flex:none!important}
+  .top img{height:50px}
+  .top{position:absolute;padding:24px}
+  .inner{padding:120px 24px 40px}
+  .stories{flex-direction:column;align-items:stretch}
+  .stories .bg{position:relative;inset:auto}
+  .dots{position:relative;padding:28px 24px 0;grid-template-columns:repeat(40,1fr);gap:3px}
+  .stories .inner{padding-top:28px}
+  .divider{display:none}
+}
+</style>
+<link rel="stylesheet" href="assets/motion.css">
+</head>
+<body data-intro="on">
+<div class="top"><img src="assets/Project-Chitram-logo-white.svg" alt="Project Chitram"></div>
+<main class="split">
+  <a class="half studio" href="studio.html">
+    <div class="bg"><iframe src="https://player.vimeo.com/video/1120577528?background=1&amp;autoplay=1&amp;loop=1&amp;muted=1&amp;dnt=1" allow="autoplay" title="Studio showreel playing silently" tabindex="-1"></iframe></div>
+    <div class="inner">
+      <div class="kicker">Project Chitram Studio</div>
+      <h2>Video production, done cinematically.</h2>
+      <p>Brand films, corporate and event films, public service campaigns and documentaries for companies, governments and institutions.</p>
+      <span class="go">Enter the studio <span aria-hidden="true">→</span></span>
+    </div>
+  </a>
+  <a class="half stories" href="stories.html">
+    <div class="bg"><div class="dots" id="dots" data-told="26" aria-hidden="true"></div></div>
+    <div class="inner">
+      <div class="kicker">1,000 Stories</div>
+      <h2>A thousand human stories. 26 told.</h2>
+      <p>The promise Project Chitram was founded on: to film the people, causes and communities whose stories deserve to be seen.</p>
+      <span class="go">See the stories <span aria-hidden="true">→</span></span>
+    </div>
+  </a>
+</main>
+<script>
+{
+  const told=26, total=1000, d=document.getElementById('dots');
+  let h='';for(let i=0;i<total;i++)h+='<i></i>';d.innerHTML=h;
+}
+</script>
+<script src="assets/motion.js"></script>
+</body>
+</html>
