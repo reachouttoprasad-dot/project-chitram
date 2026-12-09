@@ -95,7 +95,7 @@ h1,h2,h3{font-family:Outfit,sans-serif;font-weight:600;letter-spacing:-.025em;li
 .ladder span:nth-of-type(1){animation-delay:.3s}.ladder i:nth-of-type(1){animation-delay:.6s}
 .ladder span:nth-of-type(2){animation-delay:.75s}.ladder i:nth-of-type(2){animation-delay:1.05s}
 .ladder span:nth-of-type(3){animation-delay:1.2s}.ladder i:nth-of-type(3){animation-delay:1.5s}
-.ladder span:nth-of-type(4){animation-delay:1.65s;color:var(--text)}
+.ladder span:nth-of-type(4){animation-delay:1.65s}
 @keyframes ladIn{to{opacity:1;transform:none}}
 @keyframes ladDot{to{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.ladder span{opacity:1;transform:none}.ladder i{transform:none}}
@@ -177,7 +177,7 @@ h1,h2,h3{font-family:Outfit,sans-serif;font-weight:600;letter-spacing:-.025em;li
 .stat::before{content:"";position:absolute;left:0;top:18px;width:9px;height:9px;border-radius:50%;background:var(--red)}
 .stat b .pre,.stat b .cnt{display:inline;margin:0;font-size:inherit;color:inherit;max-width:none}
 .stat b{display:block;font-family:Outfit,sans-serif;font-weight:600;font-size:clamp(52px,6.4vw,96px);letter-spacing:-.04em;line-height:1;white-space:nowrap}
-.stat span{display:block;margin-top:12px;color:var(--soft);font-size:16px;max-width:260px}
+.stat span{display:block;margin-top:12px;color:var(--soft);font-size:16px}
 @media (max-width:860px){.impact{margin-top:88px;padding-top:56px;padding-bottom:56px}.stats{grid-template-columns:1fr;gap:40px}}
 </style>
 <section class="wrap impact" id="impact">
@@ -257,7 +257,7 @@ h1,h2,h3{font-family:Outfit,sans-serif;font-weight:600;letter-spacing:-.025em;li
 <!-- CLIENTS -->
 <style>
 .clients{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
-.clients div{background:#F6F4EF;width:calc((100% - 80px)/6);min-width:150px;height:128px;border-radius:18px;display:flex;align-items:center;justify-content:center;padding:18px;transition:transform .3s ease}
+.clients div{background:#F6F4EF;width:calc((100% - 64px)/5);min-width:150px;height:128px;border-radius:18px;display:flex;align-items:center;justify-content:center;padding:18px;transition:transform .3s ease}
 .clients div:hover{transform:translateY(-3px)}
 .clients img{max-width:100%;max-height:52px;width:auto;height:auto;object-fit:contain}
 .clients img.sq{max-height:84px}
@@ -382,7 +382,7 @@ h1,h2,h3{font-family:Outfit,sans-serif;font-weight:600;letter-spacing:-.025em;li
   // [file, name, square badge?, show in white strip?]
   const clients=[
     ['bengaluru-police','Bengaluru City Police',1,0],['nagpur-police','Nagpur City Police',1,0],['kolkata-police','Kolkata Police',1,1],
-    ['govt-telangana','Government of Telangana',1,0],['hdfc-parivartan','HDFC Bank Parivartan',0,0],['cry','CRY – Child Rights and You',1,0],['ndtv','NDTV',0,0],
+    ['govt-telangana','Government of Telangana',1,0],['hdfc-parivartan','HDFC Bank Parivartan',0,0],['atul-foundation','Atul Foundation',1,1],['cry','CRY – Child Rights and You',1,0],['ndtv','NDTV',0,0],
     ['iskcon','ISKCON',1,1],['donatekart','Donatekart',0,1],['humanity-first','Humanity First Foundation',0,1],
     ['agape-india','Agape',1,1],['voice-of-slum','Voice of Slum',1,1],['give-divinely','Give Divinely',0,1],
     ['madhav-foundation','Madhav Foundation',0,1],['gau-seva-dham','Gau Seva Dham Hospital',0,0],['satyam-shivam-sundaram','Satyam Shivam Sundaram',0,1],
