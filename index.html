@@ -29,7 +29,7 @@ body{margin:0;background:var(--night);font-family:Inter,system-ui,sans-serif;-we
 .dots{position:absolute;inset:0;display:grid;grid-template-columns:repeat(40,1fr);gap:5px;padding:56px 44px 320px;align-content:start;opacity:.75}
 .dots i{display:block;aspect-ratio:1;border-radius:50%;background:rgba(61,61,65,.12)}
 .dots i.on{background:var(--red)}
-.inner{position:relative;z-index:2;padding:0 56px 64px;width:100%;max-width:640px}
+.inner{position:relative;z-index:2;padding:0 56px 88px;width:100%;max-width:680px}
 .kicker{font-family:Outfit,sans-serif;font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
 .studio .kicker{color:rgba(242,240,236,.7)}
 .stories .kicker{color:#B23A22}
@@ -37,13 +37,18 @@ h2{font-family:Outfit,sans-serif;font-weight:600;letter-spacing:-.03em;line-heig
 .studio h2{font-size:clamp(44px,5.4vw,86px)}
 .stories h2{font-size:clamp(28px,2.5vw,40px)}
 .stories p{font-size:15px;max-width:360px}
-.stories .inner{padding:0 44px 64px}
+.stories .inner{padding:0 44px 88px}
 p{margin:0 0 28px;font-size:17px;line-height:1.55;max-width:440px}
 .studio p{color:rgba(242,240,236,.82)}
 .stories p{color:#5C5A57}
 .go{display:inline-flex;align-items:center;gap:12px;font-family:Outfit,sans-serif;font-weight:500;font-size:16px;padding:14px 24px;border-radius:999px;transition:gap .3s ease}
 .half:hover .go{gap:18px}
-.studio .go{background:#fff;color:var(--night)}
+.studio .go{position:relative;background:var(--red);color:#fff;font-size:18px;font-weight:600;padding:18px 30px;box-shadow:0 10px 30px rgba(217,71,43,.35)}
+.studio .go::after{content:"";position:absolute;inset:0;border-radius:999px;box-shadow:0 0 0 0 rgba(217,71,43,.55);animation:goPulse 2.8s ease-out infinite}
+.studio:hover .go{background:#E4573A}
+.go{white-space:nowrap}
+@keyframes goPulse{0%{box-shadow:0 0 0 0 rgba(217,71,43,.55)}70%,100%{box-shadow:0 0 0 16px rgba(217,71,43,0)}}
+@media (prefers-reduced-motion:reduce){.studio .go::after{animation:none}}
 .stories .go{background:transparent;color:var(--ink);border:1px solid rgba(61,61,65,.4);padding:12px 20px;font-size:15px}
 .divider{position:absolute;top:0;bottom:0;left:50%;width:1px;background:rgba(255,255,255,.08);z-index:5;pointer-events:none}
 @media (max-width:820px){
@@ -71,16 +76,16 @@ p{margin:0 0 28px;font-size:17px;line-height:1.55;max-width:440px}
       <div class="kicker">Project Chitram Studio</div>
       <h2>Video production, done cinematically.</h2>
       <p>Brand films, corporate and event films, public service campaigns and documentaries for companies, governments and institutions.</p>
-      <span class="go">Enter the studio <span aria-hidden="true">→</span></span>
+      <span class="go">The Production Agency <span aria-hidden="true">→</span></span>
     </div>
   </a>
   <a class="half stories" href="stories.html">
     <div class="bg"><div class="dots" id="dots" data-told="26" aria-hidden="true"></div></div>
     <div class="inner">
       <div class="kicker">1,000 Stories</div>
-      <h2>A thousand human stories. 26 told.</h2>
+      <h2>A thousand human stories, one frame at a time.</h2>
       <p>The promise Project Chitram was founded on: to film the people, causes and communities whose stories deserve to be seen.</p>
-      <span class="go">See the stories <span aria-hidden="true">→</span></span>
+      <span class="go">The 1,000 Stories initiative <span aria-hidden="true">→</span></span>
     </div>
   </a>
 </main>
