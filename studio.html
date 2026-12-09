@@ -121,9 +121,10 @@ h1,h2,h3{font-family:Outfit,sans-serif;font-weight:600;letter-spacing:-.025em;li
 <!-- CLIENT STRIP -->
 <style>
 .strip{border-bottom:1px solid var(--line);overflow:hidden;padding:30px 0}
-.track{display:flex;align-items:center;gap:72px;width:max-content;animation:roll 45s linear infinite}
-.track img{height:40px;width:auto;filter:brightness(0) invert(1);opacity:.55}
+.track{display:flex;align-items:center;width:max-content;animation:roll 60s linear infinite}
+.track img{height:40px;width:auto;flex:none;margin-right:72px;filter:brightness(0) invert(1);opacity:.55}
 .track img.sq{height:52px}
+.track img.w{filter:none}
 .strip:hover .track{animation-play-state:paused}
 @keyframes roll{to{transform:translateX(-50%)}}
 </style>
@@ -390,8 +391,11 @@ h1,h2,h3{font-family:Outfit,sans-serif;font-weight:600;letter-spacing:-.025em;li
   ];
   const img=(c)=>`<img src="assets/logos/logo-${c[0]}.webp" alt="${c[1]}"${c[2]?' class="sq"':''} loading="lazy">`;
   document.getElementById('clientGrid').innerHTML=clients.map(c=>`<div title="${c[1]}">${img(c)}</div>`).join('');
-  const row=clients.filter(c=>c[3]).map(img).join('');
-  document.getElementById('track').innerHTML=row+row;
+  const strip=c=>c[3]?img(c):`<img src="assets/logos/logo-${c[0]}-white.webp" alt="${c[1]}" class="w${c[2]?' sq':''}" loading="lazy">`;
+  const row=clients.map(strip).join('');
+  const track=document.getElementById('track');
+  track.innerHTML=row+row;
+
 
   {
     const cnts=[...document.querySelectorAll('.cnt')];
