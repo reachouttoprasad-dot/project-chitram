@@ -383,7 +383,7 @@ h1,h2,h3{font-family:Outfit,sans-serif;font-weight:600;letter-spacing:-.025em;li
   ];
   const play='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8z" fill="#fff"/></svg>';
   const grid=document.getElementById('grid');
-  grid.innerHTML=films.map(x=>`<button class="tile${x.wide?' wide':''}" data-f="${x.f}" data-id="${x.id}" aria-label="Play ${x.t}"><img src="https://vumbnail.com/${x.id}_large.jpg" alt="" loading="lazy" onerror="this.remove()"><div class="cap"><div><div class="tag">${x.tag}</div><h3>${x.t}</h3></div><span class="pc-play" aria-hidden="true"><svg viewBox="0 0 64 40"><path class="l" d="M23 5H17A15 15 0 0 0 17 35H23"/><path class="r" d="M41 5H47A15 15 0 0 1 47 35H41"/><circle cx="32" cy="20" r="6"/></svg></span></div></button>`).join('');
+  grid.innerHTML=films.map(x=>`<button class="tile${x.wide?' wide':''}" data-f="${x.f}" data-id="${x.id}" aria-label="Play ${x.t}"><img data-vid="${x.id}" alt=""><div class="cap"><div><div class="tag">${x.tag}</div><h3>${x.t}</h3></div><span class="pc-play" aria-hidden="true"><svg viewBox="0 0 64 40"><path class="l" d="M23 5H17A15 15 0 0 0 17 35H23"/><path class="r" d="M41 5H47A15 15 0 0 1 47 35H41"/><circle cx="32" cy="20" r="6"/></svg></span></div></button>`).join('');
   grid.addEventListener('click',e=>{const b=e.target.closest('.tile');if(b)film(b.dataset.id)});
 
   document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
