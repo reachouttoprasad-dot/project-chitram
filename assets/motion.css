@@ -28,9 +28,9 @@
 
 /* dot counters */
 [data-told] i.on{animation:pcPop .45s cubic-bezier(.3,1.7,.5,1) both}
-[data-told] i.next{background:transparent!important;box-shadow:0 0 0 1.5px var(--pc-red);animation:pcPulse 1.8s ease-in-out infinite}
+[data-told] i.next{background:rgba(217,71,43,.25)!important;box-shadow:0 0 0 2px var(--pc-red);animation:pcPulse 1.6s ease-in-out infinite}
 @keyframes pcPop{from{transform:scale(0)}to{transform:scale(1)}}
-@keyframes pcPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.7);opacity:.45}}
+@keyframes pcPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(2.1);opacity:.5}}
 
 /* play mark: brackets close in on hover */
 .pc-play{display:inline-block;width:66px;height:44px;flex:none;transform:scale(.62);transform-origin:100% 100%;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
