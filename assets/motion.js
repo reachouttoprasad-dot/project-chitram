@@ -80,7 +80,7 @@
   st.textContent = 'img[data-vid]{opacity:0;transition:opacity .6s ease}img[data-vid].ready{opacity:1}img[data-vid]:not([src]){visibility:hidden}';
   document.head.appendChild(st);
   const imgs = document.querySelectorAll('img[data-vid]');
-  const steps = [960, 1280, 1920, 2400];
+  const steps = [1920, 2400];
   const show = (img, src) => {
     const pre = new Image();
     pre.onload = () => { img.src = src; img.classList.add('ready'); };
