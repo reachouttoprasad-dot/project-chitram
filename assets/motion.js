@@ -72,38 +72,56 @@
   } else tags.forEach(t => t.classList.add('pc-on'));
 }
 
-/* Film thumbnails: only Vimeo's full-size frames are ever shown.
-   Each tile stays a plain colour until its sharp image has fully loaded,
-   then fades in. */
+/* Film thumbnails and hero stills: only Vimeo's own sharp frames are shown.
+   Each image stays a plain colour until its sharp frame has fully loaded,
+   then fades in. Sized to the space it fills (phones get phone-sized files),
+   and remembered so repeat visits are instant. */
 {
   const st = document.createElement('style');
-  st.textContent = 'img[data-vid]{opacity:0;transition:opacity .6s ease}img[data-vid].ready{opacity:1}img[data-vid]:not([src]){visibility:hidden}';
+  st.textContent = 'img[data-vid]{opacity:0;transition:opacity .6s ease}img[data-vid].ready{opacity:1}img[data-vid]:not([src]){visibility:hidden}.bg .still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}';
   document.head.appendChild(st);
-  const imgs = document.querySelectorAll('img[data-vid]');
-  const steps = [1920, 2400];
+  const steps = [640, 960, 1280, 1920, 2400];
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const store = { get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+                  set(k,v){ try { localStorage.setItem(k,v); } catch(e){} } };
+  const sized = (url, w) => url.replace(/-d_\d+(x\d+)?/, '-d_' + w);
   const show = (img, src) => {
     const pre = new Image();
     pre.onload = () => { img.src = src; img.classList.add('ready'); };
     pre.onerror = () => fallback(img);
     pre.src = src;
   };
-  /* last resort only if Vimeo itself can't be reached */
   const fallback = img => { if (!img.dataset.fb) { img.dataset.fb = 1; show(img, 'https://vumbnail.com/' + img.dataset.vid + '_large.jpg'); } };
   const load = img => {
-    const need = (img.clientWidth || 900) * Math.max(window.devicePixelRatio || 1, 1.5);
-    const w = steps.find(s => s >= need) || 2400;
+    /* a tile can widen when filters change, so size to its grid, not the tile */
+    const box = img.closest('.grid, .wall') || img;
+    const w = steps.find(s => s >= (box.clientWidth || innerWidth) * dpr) || 2400;
+    const key = 'pcT' + img.dataset.vid, known = store.get(key);
+    if (known) return show(img, sized(known, w));
     fetch('https://vimeo.com/api/oembed.json?width=' + w + '&url=' + encodeURIComponent('https://vimeo.com/' + img.dataset.vid))
       .then(r => r.ok ? r.json() : Promise.reject())
-      .then(d => {
-        if (!d.thumbnail_url) throw 0;
-        show(img, d.thumbnail_url.replace(/-d_\d+(x\d+)?/, '-d_' + w));
-      })
+      .then(d => { if (!d.thumbnail_url) throw 0; store.set(key, d.thumbnail_url); show(img, sized(d.thumbnail_url, w)); })
       .catch(() => fallback(img));
   };
+  const imgs = document.querySelectorAll('img[data-vid]');
+  imgs.forEach(i => { if (i.hasAttribute('data-eager')) load(i); });
+  const lazy = [...imgs].filter(i => !i.hasAttribute('data-eager'));
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { io.unobserve(e.target); load(e.target); }
-    }), { rootMargin: '900px 0px' });
-    imgs.forEach(i => io.observe(i));
-  } else imgs.forEach(load);
+    }), { rootMargin: '700px 0px' });
+    lazy.forEach(i => io.observe(i));
+  } else lazy.forEach(load);
+
+  /* Background showreels start only after the page has finished loading,
+     so the page itself comes up fast; phones get a lighter stream. */
+  const vids = document.querySelectorAll('iframe[data-bg-src]');
+  const start = () => setTimeout(() => vids.forEach(f => {
+    let src = f.dataset.bgSrc;
+    if (innerWidth < 761) src += '&quality=540p';
+    f.style.opacity = 0; f.style.transition = 'opacity .8s ease';
+    f.addEventListener('load', () => setTimeout(() => { f.style.opacity = 1; }, 1500), { once: true });
+    f.src = src;
+  }), innerWidth < 761 ? 1200 : 200);
+  if (vids.length) { if (document.readyState === 'complete') start(); else addEventListener('load', start); }
 }
