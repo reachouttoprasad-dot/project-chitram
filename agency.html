@@ -177,10 +177,10 @@ h1,h2,h3{font-family:Outfit,sans-serif;font-weight:600;letter-spacing:-.025em;li
   </div>
   <div class="filters" role="group" aria-label="Filter films">
     <button aria-pressed="true" data-f="all">All</button>
-    <button aria-pressed="false" data-f="psa">Public service</button>
+    <button aria-pressed="false" data-f="psa">Public Service Commercials</button>
     <button aria-pressed="false" data-f="corp">Corporate &amp; events</button>
     <button aria-pressed="false" data-f="csr">CSR &amp; impact</button>
-    <button aria-pressed="false" data-f="gov">Government</button>
+    <button aria-pressed="false" data-f="gov">Government &amp; Political</button>
   </div>
   <div class="grid" id="grid"></div>
 </section>
@@ -367,20 +367,32 @@ h1,h2,h3{font-family:Outfit,sans-serif;font-weight:600;letter-spacing:-.025em;li
 <script>
 {
   const films=[
-    {id:'1120577528',t:'Bengaluru City Police',tag:'Public service · City-wide campaign',f:'psa',wide:true},
+    {id:'1120577528',t:'Bengaluru City Police',tag:'Public service · City-wide campaign',f:'psa'},
+    {id:'1254511039',t:'Anganwadi Teacher Educational Toolkit',tag:'Reliance Foundation · Education impact film',f:'csr'},
     {id:'1233702129',t:'Trailblazing Women 2026',tag:'Salesforce · Event film',f:'corp'},
-    {id:'1251319682',t:'Productronica',tag:'Mitsubishi Electric · Corporate',f:'corp'},
     {id:'1120359378',t:'Police Didi',tag:'Nagpur City Police · Anti-trafficking',f:'psa'},
-    {id:'1120359608',t:'POCSO Act',tag:'Nagpur City Police · Child protection',f:'psa'},
-    {id:'1251307667',t:'APAC Leadership Forum',tag:'Leadership forum · Event film',f:'corp',wide:true},
-    {id:'1233702200',t:'LEAD 2026',tag:'Salesforce · Event film',f:'corp'},
-    {id:'1251310050',t:'Shared Learning',tag:'APAC Leadership Forum · Event film',f:'corp'},
     {id:'1144104198',t:'HDFC Parivartan',tag:'CSR · Christmas fundraiser',f:'csr'},
-    {id:'1251305644',t:'Pochampally Ikat Communities',tag:'Handloom communities · Impact film',f:'csr'},
-    {id:'1120359712',t:'Street Harassment',tag:'Nagpur City Police · Awareness',f:'psa',wide:true},
+    {id:'1251307667',t:'APAC Leadership Forum',tag:'Leadership forum · Event film',f:'corp'},
+    {id:'1251319682',t:'Productronica',tag:'Mitsubishi Electric · Corporate',f:'corp'},
     {id:'369156781',t:'Kaleshwaram',tag:'Government of Telangana · Project film',f:'gov'},
+    {id:'1120359608',t:'POCSO Act',tag:'Nagpur City Police · Child protection',f:'psa'},
+    {id:'1251305644',t:'Pochampally Ikat Communities',tag:'Handloom communities · Impact film',f:'csr'},
+    {id:'1120359712',t:'Street Harassment',tag:'Nagpur City Police · Awareness',f:'psa'},
+    {id:'1233702200',t:'LEAD 2026',tag:'Salesforce · Event film',f:'corp'},
+    {id:'369168024',t:'Kandakurthi',tag:'Adopted village · Documentary',f:'gov'},
+    {id:'1251310050',t:'Shared Learning',tag:'APAC Leadership Forum · Event film',f:'corp'},
+    {id:'414248358',t:'A Silent Struggle',tag:'Khammam, Telangana · Covid-19 tribute',f:'gov'},
+    {id:'371703535',t:'Praja Sankalpa Yatra',tag:'AP Election Campaign 2019 · Shot on iPhone',f:'gov'},
+    {id:'371703085',t:'Jai Jagan Anthem',tag:'AP Election Campaign 2019 · Anthem',f:'gov'},
+    {id:'1144104768',t:'Saaf Hyderabad, Shaandar Hyderabad',tag:'GHMC · Cleanliness anthem',f:'gov'},
+    {id:'369160368',t:'Government General Hospital, Nizamabad',tag:'Telangana elections · Ad film',f:'gov'},
+    {id:'369168226',t:'Nizamabad, Towards Progress',tag:'Telangana elections · Ad film',f:'gov'},
     {id:'369160205',t:'2 Bedroom House Scheme',tag:'Government of Telangana · Scheme film',f:'gov'}
   ];
+  /* "All" view: one wide film, then four in pairs, repeating */
+  films.forEach((x,i)=>x.wide=i%5===0);
+  /* Government & Political has its own running order */
+  const govOrder=['369156781','369168024','414248358','371703535','371703085','1144104768','369160368','369168226','369160205'];
   const play='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8z" fill="#fff"/></svg>';
   const grid=document.getElementById('grid');
   grid.innerHTML=films.map(x=>`<button class="tile${x.wide?' wide':''}" data-f="${x.f}" data-id="${x.id}" aria-label="Play ${x.t}"><img data-vid="${x.id}" alt=""><div class="cap"><div><div class="tag">${x.tag}</div><h3>${x.t}</h3></div><span class="pc-play" aria-hidden="true"><svg viewBox="0 0 64 40"><path class="l" d="M23 5H17A15 15 0 0 0 17 35H23"/><path class="r" d="M41 5H47A15 15 0 0 1 47 35H41"/><circle cx="32" cy="20" r="6"/></svg></span></div></button>`).join('');
@@ -389,10 +401,14 @@ h1,h2,h3{font-family:Outfit,sans-serif;font-weight:600;letter-spacing:-.025em;li
   document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
     document.querySelectorAll('.filters button').forEach(o=>o.setAttribute('aria-pressed',o===b));
     const f=b.dataset.f;
+    const shown=f==='gov' ? govOrder.map(id=>films.find(x=>x.id===id)) : films.filter(x=>f==='all'||x.f===f);
     grid.querySelectorAll('.tile').forEach(t=>{
-      const show=f==='all'||t.dataset.f===f;
-      t.hidden=!show;
-      t.classList.toggle('wide', f==='all' && films.find(x=>x.id===t.dataset.id).wide);
+      const x=films.find(y=>y.id===t.dataset.id);
+      t.hidden=!shown.includes(x);
+      /* All: original pattern. A category with an odd count leads with one wide film so no gap is left */
+      const wide=f==='all' ? x.wide : (shown.length%2===1 && shown[0]===x);
+      t.classList.toggle('wide', !!wide);
+      t.style.order=t.hidden?'':shown.indexOf(x);
     });
   }));
 
